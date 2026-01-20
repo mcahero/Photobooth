@@ -1,0 +1,77 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: rgba(0,0,0,0);
+  color: #ffffff;
+}
+
+.app {
+  padding: 20px;
+  
+}
+
+.stage {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  align-items: flex-start;
+}
+
+video, canvas {
+  width: 520px;
+  height: 390px;
+  background: #111827;
+  border-radius: 12px;
+  border: 1px solid #253041;
+}
+
+.controls {
+  margin-top: 16px;
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.titlebar {
+  height: 44px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+
+  -webkit-app-region: drag;      /* ✅ draggable area */
+  user-select: none;
+
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.window-controls {
+  display: flex;
+  gap: 8px;
+}
+
+/* Buttons must NOT be draggable or they won’t click */
+.win-btn {
+  -webkit-app-region: no-drag;   /* ✅ clickable */
+  border: 0;
+  border-radius: 8px;
+  width: 34px;
+  height: 28px;
+  cursor: pointer;
+  font-weight: 700;
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Webcam Booth</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="titlebar">
+  <div class="title">Webcam Booth</div>
+
+  <div class="window-controls">
+    <button class="win-btn" id="minBtn">–</button>
+    <button class="win-btn" id="closeBtn">×</button>
+  </div>
+</div>
+    
+
+    <div class="stage">
+      <video id="video" autoplay playsinline></video>
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn">Start Camera</button>
+      <button id="snapBtn" disabled>Take Photo</button>
+      <button id="saveBtn" disabled>Save Photo</button>
+    </div>
+
+    <p id="status"></p>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
