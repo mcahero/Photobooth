@@ -5,8 +5,9 @@ require("electron-reload")(__dirname);
 
 function createWindow() {
   const win = new BrowserWindow({
-    width: 1100,
+    width: 750,
     height: 750,
+    resizable: true,
     transparent: true,
     frame: false, 
     webPreferences: {

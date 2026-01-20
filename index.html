@@ -7,7 +7,7 @@
 </head>
 <body>
   <div class="app">
-    <div class="titlebar">
+    <div class="titlebar row">
   <div class="title">Webcam Booth</div>
 
   <div class="window-controls">
@@ -17,19 +17,33 @@
 </div>
     
 
-    <div class="stage">
+    <div class="stage ">
+      <div>
       <video id="video" autoplay playsinline></video>
-      <canvas id="canvas"></canvas>
-    </div>
-
-    <div class="controls">
+      <div class="controls">
       <button id="startBtn">Start Camera</button>
       <button id="snapBtn" disabled>Take Photo</button>
       <button id="saveBtn" disabled>Save Photo</button>
     </div>
+    <div>
+      <div id="countdown" class="countdown"></div>
+    <div id="thumbs" class="thumbs"></div>
+
 
     <p id="status"></p>
+    </div>
+      </div>
+      
+
+      <div class="canvas_bg">
+      <canvas id="canvas1"></canvas>
+      <canvas id="canvas2"></canvas>
+      <canvas id="canvas3"></canvas>
+      </div>
+
+    </div>
   </div>
+
 
   <script src="renderer.js"></script>
 </body>
