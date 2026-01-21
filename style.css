@@ -37,6 +37,8 @@ video  {
   background: #ffffff;
   border-radius: 12px;
   aspect-ratio: 1;
+  transform: scaleX(-1);
+
 }
 
 .controls {
@@ -92,4 +94,85 @@ button:disabled {
   font-size: 48px;
   font-weight: 800;
   margin-top: 12px;
+}
+
+/* Camera container */
+.cameraStage {
+  position: relative;
+  width: 420px;          /* change to whatever you want */
+  aspect-ratio: 1;       /* square preview */
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: #000;
+}
+
+/* Video fill */
+.cameraStage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;     /* crop instead of stretch */
+  opacity: 0.9;
+}
+
+/* Countdown overlay */
+.countdownOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,0.35);
+  pointer-events: none;  /* do not block clicks */
+}
+
+.countdownText {
+  font-size: 76px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 8px 30px rgba(0,0,0,0.6);
+}
+
+/* Hide utility */
+.hidden { display: none; }
+
+/* Guide overlay (always on) */
+.guideOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* do not block clicks */
+}
+
+/* inner frame */
+.guideFrame {
+  position: absolute;
+  inset: 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* vertical center line */
+.guideV {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  transform: translateX(-0.5px);
+  background: rgba(255,255,255,0.10);
+}
+
+/* horizontal center line */
+.guideH {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  transform: translateY(-0.5px);
+  background: rgba(255,255,255,0.10);
+}
+.material-symbols-rounded {
+  font-size: 18px;
+  vertical-align: middle;
+  margin-right: 6px;
 }

@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <title>Webcam Booth</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
+
 </head>
 <body>
   <div class="app">
@@ -19,9 +21,24 @@
 
     <div class="stage ">
       <div>
-      <video id="video" autoplay playsinline></video>
+      <div class="cameraStage">
+  <video id="video" autoplay playsinline></video>
+
+  <!-- Countdown overlay (hidden by default) -->
+  <div id="countdownOverlay" class="countdownOverlay hidden">
+    <div id="countdownText" class="countdownText">3</div>
+  </div>
+
+  <!-- Guide overlay (always visible) -->
+  <div class="guideOverlay">
+    <div class="guideFrame"></div>
+    <div class="guideV"></div>
+    <div class="guideH"></div>
+  </div>
+</div>
+
       <div class="controls">
-      <button id="startBtn">Start Camera</button>
+      <button id="startBtn"> <span class="material-symbols-rounded">camera</span>Start Camera</button>
       <button id="snapBtn" disabled>Take Photo</button>
       <button id="saveBtn" disabled>Save Photo</button>
     </div>
