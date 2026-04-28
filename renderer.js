@@ -14,10 +14,20 @@ const el = {
   countdownText: document.getElementById("countdownText"),
   minBtn: document.getElementById("minBtn"),
   closeBtn: document.getElementById("closeBtn"),
+  filterSelect: document.getElementById("filterSelect"),
 };
+
+el.filterSelect?.addEventListener("change", (e) => {
+  currentFilter = e.target.value;
+  applyPreviewFilter();
+  setStatus(`Filter selected: ${currentFilter}`);
+});
+
 
 let stream = null;
 let photos = [];
+let currentFilter = "none";
+
 
 const fs = require("fs");
 const path = require("path");
@@ -28,8 +38,13 @@ const setStatus = (msg) => (el.status.textContent = msg);
 
 // 2) Camera
 async function startCamera() {
+  if (stream) {
+    stream.getTracks().forEach((track) => track.stop());
+  }
+
   stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
   el.video.srcObject = stream;
+  applyPreviewFilter();
   el.snapBtn.disabled = false;
   setStatus("Camera started");
 }
@@ -45,12 +60,41 @@ async function runCountdown(seconds = 3) {
   el.countdownText.textContent = "";
 }
 
+function applyPreviewFilter() {
+  el.video.style.filter = getFilterStyle(currentFilter);
+}
+
+function getFilterStyle(filterName) {
+  switch (filterName) {
+    case "grayscale":
+      return "grayscale(100%)";
+    case "sepia":
+      return "sepia(100%)";
+    case "vintage":
+      return "sepia(45%) contrast(110%) brightness(95%) saturate(85%)";
+    case "cool":
+      return "contrast(105%) saturate(110%) hue-rotate(8deg)";
+    case "warm":
+      return "sepia(25%) saturate(120%) brightness(102%)";
+    case "contrast":
+      return "contrast(140%) saturate(115%)";
+    case "none":
+    default:
+      return "none";
+  }
+}
 // 4) Capture (square crop into a target canvas)
 function captureSquareFrame(targetCanvas) {
   const ctx = targetCanvas.getContext("2d");
 
-  const vw = video.videoWidth;
-  const vh = video.videoHeight;
+  const vw = el.video.videoWidth;
+  const vh = el.video.videoHeight;
+
+  if (!vw || !vh) {
+    setStatus("Camera is not ready yet.");
+    return null;
+  }
+
   const size = Math.min(vw, vh);
   const sx = (vw - size) / 2;
   const sy = (vh - size) / 2;
@@ -58,12 +102,13 @@ function captureSquareFrame(targetCanvas) {
   targetCanvas.width = size;
   targetCanvas.height = size;
 
-  // 👇 mirror horizontally
   ctx.save();
+
+  ctx.filter = getFilterStyle(currentFilter);
+
   ctx.translate(size, 0);
   ctx.scale(-1, 1);
-
-  ctx.drawImage(video, sx, sy, size, size, 0, 0, size, size);
+  ctx.drawImage(el.video, sx, sy, size, size, 0, 0, size, size);
 
   ctx.restore();
 
@@ -97,7 +142,7 @@ function buildPhotoStripDataURL(canvases, opts = {}) {
 
   ctx.fillStyle = "#111";
   ctx.font = "28px Arial";
-  ctx.fillText("Photobooth", pad, stripH - 55);
+  ctx.fillText("⋆｡𖦹°⭒˚｡⋆", pad, stripH - 55);
 
   return strip.toDataURL("image/png");
 }

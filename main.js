@@ -1,14 +1,13 @@
 const { app, BrowserWindow, ipcMain } = require("electron");
 const path = require("path");
 
-
 let splashWin;
 let mainWin;
 
 require("electron-reload")(__dirname);
 
 function createWindow() {
-   splashWin = new BrowserWindow({
+  splashWin = new BrowserWindow({
     width: 420,
     height: 260,
     frame: false,
@@ -20,11 +19,10 @@ function createWindow() {
 
   splashWin.loadFile(path.join(__dirname, "splash.html"));
 
-  // Main (hidden at first)
   mainWin = new BrowserWindow({
     width: 860,
     height: 720,
-    show: false, // ✅ hide until ready
+    show: false,
     frame: false,
     transparent: true,
     webPreferences: {
@@ -33,21 +31,20 @@ function createWindow() {
     },
   });
 
- mainWin.loadFile(path.join(__dirname, "index.html"));
+  mainWin.loadFile(path.join(__dirname, "index.html"));
 
   const MIN_SPLASH_TIME = 1500;
-const splashStart = Date.now();
+  const splashStart = Date.now();
 
-mainWin.once("ready-to-show", () => {
-  const elapsed = Date.now() - splashStart;
-  const remaining = Math.max(0, MIN_SPLASH_TIME - elapsed);
+  mainWin.once("ready-to-show", () => {
+    const elapsed = Date.now() - splashStart;
+    const remaining = Math.max(0, MIN_SPLASH_TIME - elapsed);
 
-  setTimeout(() => {
-    if (splashWin) splashWin.close();
-    mainWin.show();
-  }, remaining);
-});
-
+    setTimeout(() => {
+      if (splashWin) splashWin.close();
+      mainWin.show();
+    }, remaining);
+  });
 }
 
 app.whenReady().then(createWindow);
@@ -64,6 +61,4 @@ ipcMain.on("window:close", (event) => {
 
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
-
 });
-

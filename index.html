@@ -21,6 +21,15 @@
 
     <div class="stage ">
       <div>
+        <select id="filterSelect">
+  <option value="none">None</option>
+  <option value="grayscale">Grayscale</option>
+  <option value="sepia">Sepia</option>
+  <option value="vintage">Vintage</option>
+  <option value="cool">Cool</option>
+  <option value="warm">Warm</option>
+  <option value="contrast">High Contrast</option>
+</select>
       <div class="cameraStage">
   <video id="video" autoplay playsinline></video>
 
@@ -28,6 +37,7 @@
   <div id="countdownOverlay" class="countdownOverlay hidden">
     <div id="countdownText" class="countdownText">3</div>
   </div>
+  
 
   <!-- Guide overlay (always visible) -->
   <div class="guideOverlay">
@@ -42,6 +52,7 @@
       <button id="snapBtn" disabled>Take Photo</button>
       <button id="saveBtn" disabled>Save Photo</button>
     </div>
+    
     <div>
       <div id="countdown" class="countdown"></div>
     <div id="thumbs" class="thumbs"></div>
